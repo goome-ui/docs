@@ -21,6 +21,7 @@
 - title: Editors
   pages:
     - { page: editor-terminal, title: Plain terminal }
+    - { page: tooltips, title: Editor tooltips, since: "0.5.6" }
     - { page: editor-vscode, title: VS Code }
     - { page: editor-visualstudio, title: Visual Studio }
     - { page: editor-rider, title: Rider }
