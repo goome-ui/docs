@@ -8,6 +8,7 @@ The getting started pages get you the newest goome. If you want one exact versio
 
 | Version | Whats in it |
 |:--|:--|
+| 0.5.7 | `goome upgrade` in goome-cli, and an Update goome button in the VS Code and JetBrains extensions. Everything else stays at 0.5.6 and 0.5.5 |
 | 0.5.6 | doc comments and editor [tooltips](tooltips.md) in every binding, Node and Go constants docs. Everything but C, Godot, OBS and the editor plugins is on 0.5.6 |
 | 0.5.5 | the `GOOME_WINDOW_NO_CONSOLE` flag in C, C#, Python, Java, Rust, Node, Go, Zig and Lua, [hide the console on Windows](windows-console.md), numpad keys on Wayland with numlock off, every link points at goome.wtf, `goome new` gets the 0.5.5 templates, the Lua macOS rock fix |
 | 0.5.4 | `goome-cli` only, a newer cli on PyPI, everything else stays at 0.5.3 |
@@ -24,6 +25,14 @@ Pages and functions that came in 0.2, 0.3, 0.4 or 0.5 have a little <kbd>0.2</kb
 
 ## What each version brought
 
+### 0.5.7
+
+`goome upgrade` <kbd>0.5.7</kbd> moves your project to the newest goome, it is in goome-cli 0.5.7 on PyPI. `goome upgrade --check` only looks, `--json` is for tools, and it prints the follow up command instead of touching lockfiles. All of it, with the exit codes and the Zig note, is on [Update goome in a project](templates.md#update-goome-in-a-project-057).
+
+- the 0.5.7 editor extensions have an Update goome button, in the side panel quick actions and the command palette in VS Code, in Tools > goome and the tool window in JetBrains. It needs goome-cli 0.5.7 or newer and offers `goome update` if yours is older, see [VS Code](editor-vscode.md#the-update-goome-button) and [JetBrains](editor-rider.md#the-update-goome-button)
+
+Only goome-cli and the two editor extensions moved. c-goome and every binding stay where they were, 0.5.6 for the ones that moved in 0.5.6 and 0.5.5 for the rest, and so do the Godot addon and the OBS plugin.
+
 ### 0.5.6
 
 Editor tooltips <kbd>0.5.6</kbd>. Hover a goome function in your editor and you get what it does now, in every binding that has a normal way to do that. How to turn it on per language is on [Editor tooltips](tooltips.md).
@@ -32,7 +41,7 @@ Editor tooltips <kbd>0.5.6</kbd>. Hover a goome function in your editor and you 
 - the constants in Node and Go have docs too, they are generated from one file, `tools/consts-docs.json`
 - the Unity package is 0.5.6 as well
 
-Only the bindings moved. c-goome itself stays at 0.5.5, and so do the Godot addon, the OBS plugin and the VS Code and JetBrains plugins. All ten templates are tagged v0.5.6, the C and Godot ones still pin 0.5.5 because those two didnt change. `goome-cli` gets its own 0.5.6 on PyPI, until that shows up `pipx install goome-cli` gives you 0.5.5 and works fine.
+Only the bindings moved. c-goome itself stays at 0.5.5, and so do the Godot addon, the OBS plugin and the VS Code and JetBrains plugins. All ten templates are tagged v0.5.6, the C and Godot ones still pin 0.5.5 because those two didnt change. `goome-cli` has its own 0.5.6 on PyPI.
 
 The install lines below say 0.5.5 for C, Godot and OBS and 0.5.6 for the bindings that moved.
 
@@ -234,16 +243,16 @@ The plugin starts at 0.5.0. Every file is on the [0.5.5 release](https://github.
 The cli is there from 0.4.0 on, and on PyPI from 0.5.3:
 
 ```sh
-pipx install goome-cli==0.5.5
+pipx install goome-cli==0.5.7
 ```
 
 Older ones come from git:
 
 ```sh
-pip install git+https://github.com/goome-ui/goome-cli@v0.5.5
+pip install git+https://github.com/goome-ui/goome-cli@v0.5.7
 ```
 
-Or the one file from the [release](https://github.com/goome-ui/goome-cli/releases/tag/v0.5.5), then `python goome.py new my-app --lang c`.
+Or the one file from the [release](https://github.com/goome-ui/goome-cli/releases/tag/v0.5.7), then `python goome.py new my-app --lang c`.
 
 ## Templates
 
