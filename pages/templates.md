@@ -49,6 +49,7 @@ The whole thing:
 goome new <name> --lang c|csharp|python|java|godot|rust|node|go|zig|lua [--template app|overlay|mod-menu|hud]
 goome build --web [main.c]
 goome serve [folder]
+goome upgrade [--check] [--json] [--dir DIR]
 goome update [--check]
 goome list
 goome --version
@@ -59,6 +60,49 @@ goome --version
 `goome build --web` and `goome serve` are for [running an app in the browser](browser.md) <kbd>0.5.2</kbd>, they need goome-cli 0.5.2 or newer.
 
 `goome update` <kbd>0.5.3</kbd> upgrades the cli. If you installed it with pip or pipx it runs the pip upgrade, if its a loose `goome.py` it replaces that file and keeps the old one next to it as `goome.py.bak`. `goome update --check` only prints the newest version and changes nothing. About once a day, when you run goome in a terminal, it also prints a quiet "a newer goome is out" line on stderr. Set `GOOME_NO_UPDATE_CHECK=1` and it never looks.
+
+## Update goome in a project <kbd>0.5.7</kbd>
+
+`goome upgrade` moves the project you are in to the newest goome. It needs goome-cli 0.5.7 or newer, `goome update` gets you that.
+
+```sh
+cd my-app
+goome upgrade --check
+goome upgrade
+```
+
+`--check` only looks. It prints something like `goome: csharp project, goome 0.5.5 -> 0.5.7 is out (my-app.csproj), run goome upgrade` and changes nothing. Without it, it rewrites the pin and prints `goome: csharp project, goome 0.5.5 -> 0.5.7 in my-app.csproj`, then `next:` with the command to run after.
+
+It looks up from the folder you are in (or `--dir`) for the project, works out the language from the pin `goome new` wrote, asks the registry for the newest stable version and rewrites the pin. The `variants/` folder gets it too. It never goes down, ignores prereleases and leaves a pin it doesnt understand alone.
+
+| Language | What it changes | Then run |
+|:--|:--|:--|
+| C | downloads the new `goome.h` | nothing |
+| C# | `GoomeSharp` in the `.csproj` | `dotnet restore` |
+| Python | `requirements.txt` or `pyproject.toml` | `pip install -r requirements.txt` |
+| Java | `gradle.properties` | `./gradlew build --refresh-dependencies` |
+| Rust | `Cargo.toml` | `cargo update -p goome` |
+| Node | the tarball URL in `package.json` | `npm install` |
+| Go | `go.mod` | `go mod tidy` |
+| Zig | `build.zig.zon`, url and hash | `zig build` |
+| Lua | the rockspec, which gets renamed | `luarocks make` |
+| Godot | the defaults in the `get-goome` scripts | |
+
+It does not touch lockfiles. It prints the command above and leaves running it to you.
+
+Zig needs `zig` on your PATH, the new hash comes from `zig fetch`. Without it the command stops with exit code 3 and `build.zig.zon` stays as it was.
+
+`--json` prints one object for tools to read, with `ok`, `lang`, `root`, `current`, `latest`, `update`, `files` and `next`, plus `applied` and `version` once it changed something. If it fails you get `{"ok": false, "error": "..."}`.
+
+| Exit code | Meaning |
+|:--|:--|
+| 0 | done, or already on the newest |
+| 10 | a newer goome exists (only with `--check`) |
+| 2 | not a goome project |
+| 3 | cant update, like zig missing |
+| 4 | the registry cant be reached |
+
+`goome upgrade` is for the goome your project uses, `goome update` is for goome-cli itself. The [VS Code extension](editor-vscode.md#the-update-goome-button) and the [JetBrains plugin](editor-rider.md#the-update-goome-button) run it for you from a button.
 
 The name gets used in every form it needs. `cool hud` turns into "Cool Hud" in titles, `cool-hud` for the binary, `CoolHud` for the C# project and `coolhud` for the Java package. When its done it prints how to build and run it.
 

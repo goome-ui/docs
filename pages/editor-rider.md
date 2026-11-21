@@ -12,7 +12,7 @@ Or install it from disk: grab `jetbrains-goome-x.y.z.zip` from the [releases](ht
 
 **The tool window** <kbd>0.5</kbd>. The goome icon on the left stripe, right by Project. It has:
 
-- quick actions: New Project, Open UI builder, Search docs, Open docs
+- quick actions: New Project, Update goome, Open UI builder, Search docs, Open docs
 - every `.goome.json` and `.goome-theme.json` in the project, click one to open it with the preview
 - the templates for each language, click one and New Project opens with it picked
 - a snippet cheat sheet that drops the snippet into the file youre in
@@ -22,8 +22,13 @@ The rest:
 - Live templates - type `goome` and pick one. In Rider theyre C# and C++ and ship as a ReSharper settings layer, so they show up in the goome category by themselves
 - goome: New Project - in Tools > goome or on the welcome screen, runs [goome new](templates.md)
 - Preview - a `.goome.json` opens with the text on the left and a live preview on the right, with buttons that copy the C, C#, Python or Java
+- goome: Update goome <kbd>0.5.7</kbd> - in Tools > goome, see [below](#the-update-goome-button)
 - goome: Search Docs - in Tools > goome, a searchable list of every goome function. In Rider the C quick docs stay with ReSharper, use this instead
 - Schemas - check `.goome.json` and `.goome-theme.json` while you type
+
+### The Update goome button
+
+The 0.5.7 plugin has goome: Update goome <kbd>0.5.7</kbd>, in Tools > goome and under quick actions in the tool window. It runs `goome upgrade --check --json` in your project and shows something like `goome 0.5.5 -> 0.5.7 (csharp)` with an **Update** button. After the update it asks if it should run the follow up command (`dotnet restore` and so on) in the goome build window, it never runs it by itself. If your goome-cli is too old it offers to run `goome update` first. More in [Update goome in a project](templates.md#update-goome-in-a-project-057).
 
 The preview needs JCEF, which every JetBrains IDE has unless you turned it off. Settings are in Settings > Tools > goome.
 

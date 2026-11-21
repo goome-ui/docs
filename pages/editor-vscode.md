@@ -16,7 +16,7 @@ On VSCodium and the other forks it is on [Open VSX](https://open-vsx.org/extensi
 
 **The side panel** <kbd>0.5</kbd>. Click the goome icon in the activity bar. It has:
 
-- quick actions: New Project, Open UI builder, Search docs, Open docs
+- quick actions: New Project, Update goome, Open UI builder, Search docs, Open docs
 - every `.goome.json` and `.goome-theme.json` in your workspace, click one to preview it. The same list sits in the Explorer under your files
 - the templates for each language, click one and New Project starts with it picked
 - a snippet cheat sheet, click one and it goes into the file you have open
@@ -28,6 +28,10 @@ The rest:
 - Preview - open a `.goome.json` and hit the preview button top right. It draws with the builders own code and updates while you type. The C, C#, Python and Java buttons copy the code out
 - Hover - any `goome_*` function in C for its signature, the note from goome.h and a docs link
 - Schemas - `.goome.json` and `.goome-theme.json` get checked while you type
+
+## The Update goome button
+
+The 0.5.7 extension has a goome: Update goome button <kbd>0.5.7</kbd>, under quick actions in the side panel and in the command palette. It runs `goome upgrade --check --json` in your project and shows something like `goome 0.5.5 -> 0.5.7 (csharp)` with an **Update** button. Hit it and the pin gets changed, then it asks if it should run the follow up command (`dotnet restore`, `npm install` and so on) in a terminal. It never runs that without asking. If your goome-cli is too old for `goome upgrade`, it offers to run `goome update` first. More on the command itself in [Update goome in a project](templates.md#update-goome-in-a-project-057).
 
 Settings: `goome.cli` points at your own `goome` or `goome.py`, `goome.python` picks the Python.
 

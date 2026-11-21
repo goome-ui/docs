@@ -20,6 +20,10 @@ Probably Wayland, it doesnt let apps grab keys system wide. Use the [control fif
 
 Add `GOOME_WINDOW_NO_CONSOLE` <kbd>0.5.5</kbd> to your window flags, or link your exe as a GUI app instead. Its off by default. Both ways, per language, are on [Hide the console on Windows](windows-console.md).
 
+### How do I update goome in my project?
+
+Run `goome upgrade` in the project folder <kbd>0.5.7</kbd>. It finds the goome version your project pins, rewrites it to the newest one and prints the command to run next, like `dotnet restore` or `npm install`. It doesnt touch lockfiles. `goome upgrade --check` only looks. You need goome-cli 0.5.7 or newer, `goome update` gets you that, and the 0.5.7 editor extensions have an Update goome button that does the same. All of it is on [Update goome in a project](templates.md#update-goome-in-a-project-057).
+
 ### Can I use it from C++?
 
 Yes, the header has `extern "C"`. Only the file with `GOOME_IMPLEMENTATION` has to be a `.c`.
