@@ -97,6 +97,7 @@ ui.theme().set(Theme.preset(ui.theme(), Theme.PRESET_MIDNIGHT));
 | `GOOME_PRESET_MINT` | dark green with a mint accent, radius 12 |
 | `GOOME_PRESET_HIGH_CONTRAST` | pure black and white, yellow accent, 2px borders, no shadow |
 | `GOOME_PRESET_ROSE` | dark with a pink accent, radius 14 |
+| `GOOME_PRESET_SKY` | cool light blue with a blue accent, radius 12 (C only for now, the bindings get it next) |
 
 They're the same ones the ui builder has, so a project from the builder looks the same in code. It returns `GOOME_EARG` for a number outside `GOOME_PRESET_COUNT` and leaves the theme alone then.
 
