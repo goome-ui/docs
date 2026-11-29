@@ -8,6 +8,7 @@ The getting started pages get you the newest goome. If you want one exact versio
 
 | Version | Whats in it |
 |:--|:--|
+| 0.5.8 | a window icon (`goome_window_icon`), the Sky preset in C and every binding, the X11 IME control key fix, about 95 audit fixes, numpad keys in Java, a new types and pyglet example in Python, loading from an InputStream in Java, image and drag and drop in Godot, Badge and Plot overloads in C#. goome-cli and the editor plugins follow |
 | 0.5.7 | `goome upgrade` in goome-cli, and an Update goome button in the VS Code and JetBrains extensions. Everything else stays at 0.5.6 and 0.5.5 |
 | 0.5.6 | doc comments and editor [tooltips](tooltips.md) in every binding, Node and Go constants docs. Everything but C, Godot, OBS and the editor plugins is on 0.5.6 |
 | 0.5.5 | the `GOOME_WINDOW_NO_CONSOLE` flag in C, C#, Python, Java, Rust, Node, Go, Zig and Lua, [hide the console on Windows](windows-console.md), numpad keys on Wayland with numlock off, every link points at goome.wtf, `goome new` gets the 0.5.5 templates, the Lua macOS rock fix |
@@ -24,6 +25,21 @@ The getting started pages get you the newest goome. If you want one exact versio
 Pages and functions that came in 0.2, 0.3, 0.4 or 0.5 have a little <kbd>0.2</kbd>, <kbd>0.3</kbd>, <kbd>0.4</kbd> or <kbd>0.5</kbd> next to them, so if you stay on an older version skip those. The commands below use the newest one, swap in the one you want.
 
 ## What each version brought
+
+### 0.5.8
+
+c-goome and every binding, the Godot addon and the OBS plugin are at 0.5.8. goome-cli, the VS Code and JetBrains extensions and the templates come a little after.
+
+- [window icon](window-mode.md#window-icon-058) <kbd>0.5.8</kbd>, `goome_window_icon` in C and `SetIcon`, `set_icon`, `icon`, `window_icon`, `setIcon` and so on in the bindings
+- the Sky preset, `GOOME_PRESET_SKY`, is in every binding now, see [simple themes](ui-theme-easy.md#presets)
+- X11: the control key works with an IME running now
+- around 95 smaller fixes from a full audit of the library and the bindings
+- Java: numpad keys, and loading images and fonts from an `InputStream`
+- Python: a new types example and one with pyglet
+- Godot: images and drag and drop
+- C#: `Badge` and `Plot` overloads
+
+The install lines below say 0.5.8, except `goome-cli` which stays at 0.5.7 until its release.
 
 ### 0.5.7
 
@@ -101,32 +117,32 @@ Anything with <kbd>0.2</kbd> on it came here. Mainly [window mode](window-mode.m
 Linux or Mac, put the version on the end:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/goome-ui/c-goome/main/get.sh | sh -s 0.5.5
-curl -fsSL https://raw.githubusercontent.com/goome-ui/c-goome/main/get.sh | GOOME_VERSION=0.5.5 sh
+curl -fsSL https://raw.githubusercontent.com/goome-ui/c-goome/main/get.sh | sh -s 0.5.8
+curl -fsSL https://raw.githubusercontent.com/goome-ui/c-goome/main/get.sh | GOOME_VERSION=0.5.8 sh
 ```
 
 Windows, in PowerShell:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/goome-ui/c-goome/main/get.ps1))) -Version 0.5.5
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/goome-ui/c-goome/main/get.ps1))) -Version 0.5.8
 ```
 
-If you already have the script, its just `./get.sh 0.5.5`, `GOOME_VERSION=0.5.5 ./get.sh` or `.\get.ps1 -Version 0.5.5`. Without a version it gets the newest release.
+If you already have the script, its just `./get.sh 0.5.8`, `GOOME_VERSION=0.5.8 ./get.sh` or `.\get.ps1 -Version 0.5.8`. Without a version it gets the newest release.
 
 Or download goome.h for that version straight from the [releases](https://github.com/goome-ui/c-goome/releases):
 
 ```text
-https://github.com/goome-ui/c-goome/releases/download/v0.5.5/goome.h
+https://github.com/goome-ui/c-goome/releases/download/v0.5.8/goome.h
 ```
 
-Theres also `goome-backends-0.5.5.zip` there (from 0.3.0 on), thats the `backends/` folder for [mods](mods.md).
+Theres also `goome-backends-0.5.8.zip` there (from 0.3.0 on), thats the `backends/` folder for [mods](mods.md).
 
 ## C#
 
-NuGet has 0.4.0 and up, and the same package is on the [release](https://github.com/goome-ui/csharp-goome/releases/tag/v0.5.6) too:
+NuGet has 0.4.0 and up, and the same package is on the [release](https://github.com/goome-ui/csharp-goome/releases/tag/v0.5.8) too:
 
 ```sh
-dotnet add package GoomeSharp --version 0.5.6
+dotnet add package GoomeSharp --version 0.5.8
 ```
 
 For 0.2.0 and 0.3.0 grab the .nupkg from the [releases](https://github.com/goome-ui/csharp-goome/releases), it has the native lib for every OS inside, and add it from a folder:
@@ -142,17 +158,17 @@ dotnet add package GoomeSharp --version 0.3.0 --source ./goome-pkgs
 The package is there from 0.2.0 on. Add package from git URL, with the tag on the end:
 
 ```text
-https://github.com/goome-ui/csharp-goome.git?path=/unity/com.goome-ui.goome#v0.5.6
+https://github.com/goome-ui/csharp-goome.git?path=/unity/com.goome-ui.goome#v0.5.8
 ```
 
-Or grab `com.goome-ui.goome-0.5.6.tgz` from the [0.5.6 release](https://github.com/goome-ui/csharp-goome/releases/tag/v0.5.6) and use Add package from tarball.
+Or grab `com.goome-ui.goome-0.5.8.tgz` from the [0.5.8 release](https://github.com/goome-ui/csharp-goome/releases/tag/v0.5.8) and use Add package from tarball.
 
 ## Python
 
 PyPI has 0.4.0 and up:
 
 ```sh
-pip install goome==0.5.6
+pip install goome==0.5.8
 ```
 
 Older ones come from the tag, that builds the lib with your C compiler:
@@ -167,7 +183,7 @@ Java starts at 0.3.0. Maven Central has 0.4.0 and up:
 
 ```groovy
 dependencies {
-    implementation 'io.github.goome-ui:goome:0.5.6'
+    implementation 'io.github.goome-ui:goome:0.5.8'
 }
 ```
 
@@ -177,7 +193,7 @@ The rest of the Gradle and Maven setup is on [Getting started in Java](start-jav
 
 ## Godot
 
-Godot starts at 0.3.0. Download `godot-goome-0.5.5.zip` from the [release](https://github.com/goome-ui/godot-goome/releases/tag/v0.5.5) and unzip it into your project, you get `res://addons/goome/` with the libs for every OS in `bin/`.
+Godot starts at 0.3.0. Download `godot-goome-0.5.8.zip` from the [release](https://github.com/goome-ui/godot-goome/releases/tag/v0.5.8) and unzip it into your project, you get `res://addons/goome/` with the libs for every OS in `bin/`.
 
 ## Rust
 
@@ -185,7 +201,7 @@ Rust starts at 0.5.0 and is on [crates.io](https://crates.io/crates/goome), so `
 
 ```toml
 [dependencies]
-goome = { git = "https://github.com/goome-ui/rust-goome", tag = "v0.5.6" }
+goome = { git = "https://github.com/goome-ui/rust-goome", tag = "v0.5.8" }
 ```
 
 ## Node
@@ -193,13 +209,13 @@ goome = { git = "https://github.com/goome-ui/rust-goome", tag = "v0.5.6" }
 Node starts at 0.5.0. Its not on npm, install the package from the release, it has the addon built already:
 
 ```sh
-npm install https://github.com/goome-ui/node-goome/releases/download/v0.5.6/goome-0.5.6.tgz
+npm install https://github.com/goome-ui/node-goome/releases/download/v0.5.8/goome-0.5.8.tgz
 ```
 
 Or from git with the tag after a `#`, that builds the addon with node-gyp:
 
 ```sh
-npm install github:goome-ui/node-goome#v0.5.6
+npm install github:goome-ui/node-goome#v0.5.8
 ```
 
 ## Go
@@ -207,7 +223,7 @@ npm install github:goome-ui/node-goome#v0.5.6
 Go starts at 0.5.0:
 
 ```sh
-go get github.com/goome-ui/go-goome@v0.5.6
+go get github.com/goome-ui/go-goome@v0.5.8
 ```
 
 ## Zig
@@ -215,28 +231,28 @@ go get github.com/goome-ui/go-goome@v0.5.6
 Zig starts at 0.5.0. The tag goes after the `#`:
 
 ```sh
-zig fetch --save git+https://github.com/goome-ui/zig-goome#v0.5.6
+zig fetch --save git+https://github.com/goome-ui/zig-goome#v0.5.8
 ```
 
 Or the tarball from the release, it ends up with the same hash:
 
 ```sh
-zig fetch --save https://github.com/goome-ui/zig-goome/releases/download/v0.5.6/zig-goome-0.5.6.tar.gz
+zig fetch --save https://github.com/goome-ui/zig-goome/releases/download/v0.5.8/zig-goome-0.5.8.tar.gz
 ```
 
-For 0.5.6 `build.zig.zon` gets `.hash = "goome-0.5.6-JM4gIxz-FwDHF9ipy9qWojpVigFARw_g04xGhJUcmz4e"`, if yours says something else you got a different version.
+For 0.5.8 `build.zig.zon` gets `.hash = "goome-0.5.8-JM4gIzRBGAAUJY--uqtW7GIj7MWSwwUMQ6WOHSuDUY_v"`, if yours says something else you got a different version.
 
 ## Lua
 
 Lua starts at 0.5.0. Its not on luarocks.org, LuaRocks takes the rock from the release:
 
 ```sh
-luarocks install https://github.com/goome-ui/lua-goome/releases/download/v0.5.6/goome-0.5.6-1.src.rock
+luarocks install https://github.com/goome-ui/lua-goome/releases/download/v0.5.8/goome-0.5.8-1.src.rock
 ```
 
 ## OBS
 
-The plugin starts at 0.5.0. Every file is on the [0.5.5 release](https://github.com/goome-ui/obs-goome/releases/tag/v0.5.5), with the version in the name like `obs-goome-0.5.5-windows-x64.zip`. From 0.5.1 Windows also gets `obs-goome-0.5.5-windows-x64-installer.exe`. Install steps are on the [OBS plugin](obs.md#install) page.
+The plugin starts at 0.5.0. Every file is on the [0.5.8 release](https://github.com/goome-ui/obs-goome/releases/tag/v0.5.8), with the version in the name like `obs-goome-0.5.8-windows-x64.zip`. From 0.5.1 Windows also gets `obs-goome-0.5.8-windows-x64-installer.exe`. Install steps are on the [OBS plugin](obs.md#install) page.
 
 ## goome new
 
@@ -266,7 +282,7 @@ Every binding repo has a little workflow, `update-native.yml`, that checks once 
 
 | Where | How |
 |:--|:--|
-| C | `GOOME_VERSION` in goome.h, a string like `"0.5.5"` |
+| C | `GOOME_VERSION` in goome.h, a string like `"0.5.8"` |
 | C# | `Goome.Version` |
 | Python | `goome.VERSION`, or `goome.__version__` |
 | Java | `Goome.VERSION` |

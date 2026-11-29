@@ -65,7 +65,7 @@ if (goome_window_pos(g, &x, &y, 0) == GOOME_OK) printf("at %d,%d\n", x, y);
 
 Own title bar (with `GOOME_WINDOW_BORDERLESS`): call `goome_window_drag(g, 0)` on the mouse press and the OS does the move. `GOOME_EDGE_*` bits instead of 0 resize from that edge. The OS eats the real button release during the move, so goome pushes a `GOOME_UP` itself, otherwise your buttons would stay stuck pressed.
 
-## Window icon
+## Window icon <kbd>0.5.8</kbd>
 
 ```c
 goome_bitmap icon;
@@ -83,6 +83,8 @@ goome copies the pixels, so you can free the bitmap right after. `NULL` puts the
 | X11 | `_NET_WM_ICON`, the window manager picks it up for the title bar and the taskbar |
 | macOS | the dock icon, which is per app, so the last window that sets it wins |
 | Wayland | `xdg-toplevel-icon-v1` where the compositor has it (KWin, labwc). Others (GNOME, sway) give `GOOME_ENOTSUP`, there the icon comes from the app id and a .desktop file |
+
+In the bindings its `goome.SetIcon(bitmap)` in C# and Go, `goome.set_icon(bmp)` in Python, `goome.icon(bitmap)` in Java, `window_icon` in Rust and Lua, `setIcon` in Node and Zig. `null` or `None` puts the default back.
 
 ## Cursor and clipboard
 
