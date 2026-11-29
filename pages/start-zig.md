@@ -80,10 +80,10 @@ More on [Offscreen mode](offscreen-mode.md).
 In your project:
 
 ```sh
-zig fetch --save git+https://github.com/goome-ui/zig-goome#v0.5.6
+zig fetch --save git+https://github.com/goome-ui/zig-goome#v0.5.8
 ```
 
-That writes the package into your `build.zig.zon`, the hash for 0.5.6 is `goome-0.5.6-JM4gIxz-FwDHF9ipy9qWojpVigFARw_g04xGhJUcmz4e`.
+That writes the package into your `build.zig.zon`, the hash for 0.5.8 is `goome-0.5.8-JM4gIzRBGAAUJY--uqtW7GIj7MWSwwUMQ6WOHSuDUY_v`.
 
 Then in `build.zig`:
 

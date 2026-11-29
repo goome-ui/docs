@@ -4,7 +4,7 @@ title: "API: types and constants"
 
 # API: types and constants
 
-Made from `goome.h` 0.5.5 by `tools/apiref.py`. Dont edit it by hand, fix the header in c-goome.
+Made from `goome.h` 0.5.8 by `tools/apiref.py`. Dont edit it by hand, fix the header in c-goome.
 
 
 ## Structs
@@ -461,8 +461,10 @@ enum { GOOME_ITEM_DRAG_X = 1, GOOME_ITEM_DRAG_Y = 2, GOOME_ITEM_FOCUSABLE = 4, G
 ### GOOME_PRESET_* <kbd>0.3</kbd>
 
 ```c
-enum { GOOME_PRESET_DARK, GOOME_PRESET_LIGHT, GOOME_PRESET_MIDNIGHT, GOOME_PRESET_PAPER, GOOME_PRESET_MINT, GOOME_PRESET_HIGH_CONTRAST, GOOME_PRESET_ROSE, GOOME_PRESET_COUNT };
+enum { GOOME_PRESET_DARK, GOOME_PRESET_LIGHT, GOOME_PRESET_MIDNIGHT, GOOME_PRESET_PAPER, GOOME_PRESET_MINT, GOOME_PRESET_HIGH_CONTRAST, GOOME_PRESET_ROSE, GOOME_PRESET_SKY, GOOME_PRESET_COUNT };
 ```
+
+New in 0.5: `GOOME_PRESET_SKY`.
 
 ### GOOME_ACT_* <kbd>0.3</kbd>
 

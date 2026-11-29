@@ -18,6 +18,8 @@ title: The UI builder
 
 Overlay and App up top pick between an overlay and a normal [app window](window-mode.md).
 
+In App mode, with nothing picked, the properties panel also has a **Window icon** <kbd>0.5.8</kbd>. Load a picture and the code loads it and sets it with [goome_window_icon](window-mode.md#window-icon-058) (`SetIcon`, `set_icon` and so on in the bindings) right after the window opens. Godot takes its window icon from the project settings, so the GDScript leaves it out and says so in the warnings.
+
 ## Real goome preview <kbd>0.5</kbd>
 
 The preview in the middle can be real goome now. c-goome gets built to WebAssembly (the offscreen backend plus the ui kit, no emscripten) and the builder runs your project through it, so what you see is the exact pixels goome draws on a desktop, not a CSS look-alike.
