@@ -4,7 +4,7 @@ title: "API: windows, cursor and clipboard"
 
 # API: windows, cursor and clipboard
 
-Made from `goome.h` 0.5.5 by `tools/apiref.py`. Dont edit it by hand, fix the header in c-goome.
+Made from `goome.h` 0.5.8 by `tools/apiref.py`. Dont edit it by hand, fix the header in c-goome.
 
 Guide: [window mode](window-mode.md).
 
@@ -93,3 +93,11 @@ const char *goome_drop_path(goome *g);
 ```
 
 full path of the last `GOOME_DROP`, good until the next poll
+
+### goome_window_icon <kbd>0.5</kbd>
+
+```c
+int goome_window_icon(goome *g, const goome_bitmap *b);
+```
+
+copied, NULL = back to the default. wayland needs xdg-toplevel-icon, macos sets it for the whole app
