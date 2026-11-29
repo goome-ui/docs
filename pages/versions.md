@@ -8,7 +8,7 @@ The getting started pages get you the newest goome. If you want one exact versio
 
 | Version | Whats in it |
 |:--|:--|
-| 0.5.8 | a window icon (`goome_window_icon`), the Sky preset in C and every binding, the X11 IME control key fix, about 95 audit fixes, numpad keys in Java, a new types and pyglet example in Python, loading from an InputStream in Java, image and drag and drop in Godot, Badge and Plot overloads in C#. goome-cli and the editor plugins follow |
+| 0.5.8 | a window icon (`goome_window_icon`), the Sky preset in C and every binding, the X11 IME control key fix, about 95 audit fixes, numpad keys in Java, a new types and pyglet example in Python, loading from an InputStream in Java, image and drag and drop in Godot, Badge and Plot overloads in C#, the Sky preset in the VS Code and JetBrains snippets, `goome upgrade` fixes in goome-cli. All ten templates are on v0.5.8 |
 | 0.5.7 | `goome upgrade` in goome-cli, and an Update goome button in the VS Code and JetBrains extensions. Everything else stays at 0.5.6 and 0.5.5 |
 | 0.5.6 | doc comments and editor [tooltips](tooltips.md) in every binding, Node and Go constants docs. Everything but C, Godot, OBS and the editor plugins is on 0.5.6 |
 | 0.5.5 | the `GOOME_WINDOW_NO_CONSOLE` flag in C, C#, Python, Java, Rust, Node, Go, Zig and Lua, [hide the console on Windows](windows-console.md), numpad keys on Wayland with numlock off, every link points at goome.wtf, `goome new` gets the 0.5.5 templates, the Lua macOS rock fix |
@@ -28,7 +28,7 @@ Pages and functions that came in 0.2, 0.3, 0.4 or 0.5 have a little <kbd>0.2</kb
 
 ### 0.5.8
 
-c-goome and every binding, the Godot addon and the OBS plugin are at 0.5.8. goome-cli, the VS Code and JetBrains extensions and the templates come a little after.
+Everything is at 0.5.8: c-goome, every binding, the Godot addon, the OBS plugin, goome-cli on PyPI and the VS Code and JetBrains extensions in their marketplaces. All ten templates are tagged v0.5.8 and pin 0.5.8.
 
 - [window icon](window-mode.md#window-icon-058) <kbd>0.5.8</kbd>, `goome_window_icon` in C and `SetIcon`, `set_icon`, `icon`, `window_icon`, `setIcon` and so on in the bindings
 - the Sky preset, `GOOME_PRESET_SKY`, is in every binding now, see [simple themes](ui-theme-easy.md#presets)
@@ -38,8 +38,10 @@ c-goome and every binding, the Godot addon and the OBS plugin are at 0.5.8. goom
 - Python: a new types example and one with pyglet
 - Godot: images and drag and drop
 - C#: `Badge` and `Plot` overloads
+- goome-cli: `goome upgrade` handles `Directory.Packages.props` in C#, and the version check doesnt let a trailing newline through anymore
+- VS Code and JetBrains: the theme preset snippet has Sky
 
-The install lines below say 0.5.8, except `goome-cli` which stays at 0.5.7 until its release.
+The install lines below all say 0.5.8.
 
 ### 0.5.7
 
@@ -259,20 +261,20 @@ The plugin starts at 0.5.0. Every file is on the [0.5.8 release](https://github.
 The cli is there from 0.4.0 on, and on PyPI from 0.5.3:
 
 ```sh
-pipx install goome-cli==0.5.7
+pipx install goome-cli==0.5.8
 ```
 
 Older ones come from git:
 
 ```sh
-pip install git+https://github.com/goome-ui/goome-cli@v0.5.7
+pip install git+https://github.com/goome-ui/goome-cli@v0.5.8
 ```
 
-Or the one file from the [release](https://github.com/goome-ui/goome-cli/releases/tag/v0.5.7), then `python goome.py new my-app --lang c`.
+Or the one file from the [release](https://github.com/goome-ui/goome-cli/releases/tag/v0.5.8), then `python goome.py new my-app --lang c`.
 
 ## Templates
 
-The [templates](templates.md) pin one goome version each, the template README says where. `goome new --ref v0.5.0` gets the template from that tag. All ten templates are tagged v0.5.6, the C and Godot ones pin 0.5.5 and the other eight pin the 0.5.6 bindings.
+The [templates](templates.md) pin one goome version each, the template README says where. `goome new --ref v0.5.0` gets the template from that tag. All ten templates are tagged v0.5.8 and pin the 0.5.8 bindings, or c-goome 0.5.8 in C and the 0.5.8 addon in Godot.
 
 ## How the bindings stay up to date
 
